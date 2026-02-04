@@ -8,15 +8,29 @@ namespace PhoneBook
 {
     internal class Entity // Lớp cha
     {
-        private int _id;//Biến cục bộ
-        //public/protected
-        protected Entity(int id) //protected: chỉ cho phép truy cập trong lớp kế thừa (tính đóng gói)
+        private int _id; // Private field, tính đóng gói
+
+        // protected: chỉ cho phép truy cập trong lớp kế thừa
+        protected Entity(int id)
         {
             _id = id;
         }
-        protected int GetId()
+
+        public int GetId() // Public Getter
         {
             return _id;
+        }
+
+        // Phương thức ảo để lớp con ghi đè (Tính đa hình)
+        public virtual void DisplayString()
+        {
+            Console.WriteLine("Entity ID: " + _id);
+        }
+
+        // Phương thức ảo kiểm tra khớp từ khóa
+        public virtual bool Matches(string keyword)
+        {
+            return false;
         }
     }
 }
